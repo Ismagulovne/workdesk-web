@@ -80,4 +80,11 @@ let hits = 0;
   }
 })(lib);
 if (!hits) throw new Error('синий цвет RustDesk не найден ни в одном файле');
-console.log(`brand-workdesk: заголовок WEB, тема сайта; синий заменен ${hits} раз в ${files} файлах`);
+
+// 4. Шрифт 'WorkSans' в сборке не поставляется. Для текста с незарегистрированным семейством движок Flutter web
+// не видит кириллицу во встроенном Roboto и на каждом кадре запрашивает fonts/notosanssc (10 МБ, 404):
+// на ru-странице 60-80 запросов из-за подписи «Удалённый ID». Без семейства текст берёт шрифт темы, вид не меняется.
+for (const rel of ['common/widgets/overlay.dart', 'mobile/pages/connection_page.dart', 'desktop/pages/connection_page.dart']) {
+  exact(rel, [["fontFamily: 'WorkSans',", '']]);
+}
+console.log(`brand-workdesk: заголовок WEB, тема сайта; синий заменен ${hits} раз в ${files} файлах; WorkSans убран`);
