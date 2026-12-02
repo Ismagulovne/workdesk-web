@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const LANGS = ["en", "ru"];
+const LANGS = ["en", "ru", "kz"];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const src = process.env.RUSTDESK_SRC ?? resolve(root, "..", "rustdesk-master");

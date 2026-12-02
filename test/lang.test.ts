@@ -7,6 +7,15 @@ describe("lang (port of src/lang.rs)", () => {
     expect(resolveLang("", "ru_RU")).toBe("ru");
     expect(resolveLang("default", "ru")).toBe("ru");
     expect(resolveLang("en", "ru-RU")).toBe("en");
+    // казахский: браузер kk, таблица RustDesk kz
+    expect(resolveLang("", "kk-KZ")).toBe("kz");
+    expect(resolveLang("", "kk")).toBe("kz");
+    expect(resolveLang("kz", "en-US")).toBe("kz");
+  });
+
+  it("translates to Kazakh", () => {
+    expect(translate("kk-KZ", "Remote ID", "")).toBe("Қашықтағы ID");
+    expect(translate("kk-KZ", "no-such-key-zz", "")).toBe("no-such-key-zz");
   });
 
   it("translates to Russian and falls back to English, then to the key", () => {
@@ -37,5 +46,8 @@ describe("brand WorkDesk", () => {
     expect(brand("RustDesk Server Pro")).toBe("RustDesk Server Pro");
     expect(brand("Основано на RustDesk")).toBe("Основано на RustDesk");
     expect(brand("Показать RustDesk")).toBe("Показать WorkDesk");
+    expect(brand("RustDesk негізінде")).toBe("RustDesk негізінде");
+    expect(brand("ЕСКЕРТПЕ: RustDesk server OSS бұл ерекшелікті қамтымайды.")).toContain("RustDesk server OSS");
+    expect(brand("RustDesk'ті көрсету")).toBe("WorkDesk'ті көрсету");
   });
 });
