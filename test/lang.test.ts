@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brand, resolveLang, translate } from "../src/lang";
+import { brand, resolveLang, sourceLabel, translate } from "../src/lang";
 
 describe("lang (port of src/lang.rs)", () => {
   it("follows the saved language, then the browser locale", () => {
@@ -49,5 +49,15 @@ describe("brand WorkDesk", () => {
     expect(brand("RustDesk негізінде")).toBe("RustDesk негізінде");
     expect(brand("ЕСКЕРТПЕ: RustDesk server OSS бұл ерекшелікті қамтымайды.")).toContain("RustDesk server OSS");
     expect(brand("RustDesk'ті көрсету")).toBe("WorkDesk'ті көрсету");
+  });
+});
+
+describe("подпись «исходный код» (AGPL-3.0)", () => {
+  it("на языке интерфейса, иначе по-английски", () => {
+    expect(sourceLabel("", "ru-RU")).toBe("Исходный код (AGPL-3.0)");
+    expect(sourceLabel("", "en-US")).toBe("Source code (AGPL-3.0)");
+    expect(sourceLabel("", "kk-KZ")).toBe("Бастапқы код (AGPL-3.0)");
+    expect(sourceLabel("kz", "ru-RU")).toBe("Бастапқы код (AGPL-3.0)");
+    expect(sourceLabel("", "uk-UA")).toBe("Source code (AGPL-3.0)");
   });
 });

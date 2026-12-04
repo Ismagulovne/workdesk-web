@@ -4,6 +4,7 @@
 import { getByName, refreshCodecProbe, setByName } from "./bridge";
 import { initCrypto } from "./crypto";
 import { PeerStore, applyRuntimeConfig } from "./config";
+import { applySourceLabel } from "./lang";
 import { log } from "./log";
 import { VERSION } from "./version";
 import { sessions } from "./sessions";
@@ -28,6 +29,10 @@ sessions.installHooks();
 // fonts/RobotoMono-Regular.ttf (shipped by the release build) instead of
 // letting google_fonts fetch it from fonts.gstatic.com.
 g.rustdeskLocalFonts = true;
+
+// Подпись «исходный код» - на языке интерфейса (скрипт ядра загружается в <head>, до <body>)
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applySourceLabel, { once: true });
+else applySourceLabel();
 
 
 let ready = false;

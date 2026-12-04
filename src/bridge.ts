@@ -21,7 +21,7 @@ import {
 import { VERSION, getVersionNumber } from "./version";
 import { probeCodecs } from "./video/webcodecs";
 import { queryOnlines } from "./rendezvous";
-import { LANGS, translate } from "./lang";
+import { LANGS, applySourceLabel, translate } from "./lang";
 import { audioSupported } from "./audio";
 import { log } from "./log";
 
@@ -452,6 +452,7 @@ function setByNameImpl(name: string, arg: unknown): string {
     case "option:local": {
       const a = parseJson(arg);
       localOptions.set(str(a["name"]), str(a["value"]));
+      if (str(a["name"]) === "lang") applySourceLabel();
       return "";
     }
     case "option:flutter:local": {

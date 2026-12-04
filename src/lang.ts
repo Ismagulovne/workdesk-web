@@ -50,3 +50,21 @@ export function translate(locale: string, text: string, saved = localOptions.get
   }
   return fill(name);
 }
+
+// Подпись «исходный код» внизу страницы (AGPL-3.0 s.13, web/index.html #rd-source) - на языке интерфейса.
+const SOURCE_LABEL: Record<string, string> = {
+  en: "Source code (AGPL-3.0)",
+  ru: "Исходный код (AGPL-3.0)",
+  kz: "Бастапқы код (AGPL-3.0)",
+};
+export function sourceLabel(saved = localOptions.get("lang"), locale = globalThis.navigator?.language || ""): string {
+  return SOURCE_LABEL[resolveLang(saved, locale)] ?? SOURCE_LABEL.en!;
+}
+export function applySourceLabel(): void {
+  const a = (globalThis as { document?: Document }).document?.getElementById("rd-source");
+  if (!a) return;
+  const l = resolveLang(localOptions.get("lang"), globalThis.navigator?.language || "");
+  const key = l in SOURCE_LABEL ? l : "en";
+  a.textContent = SOURCE_LABEL[key]!;
+  a.setAttribute("lang", key === "kz" ? "kk" : key);
+}
